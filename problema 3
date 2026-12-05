@@ -1,0 +1,41 @@
+# Nombre del estudiante: Lauren Nicoll Escolar García
+# Grupo: 213022_112
+# Programa: Ingeniería de Sistemas
+# Código Fuente: autoría propia
+
+inventario = [
+    ["A001", "Teclado", 4, 10],
+    ["A002", "Mouse", 15, 12],
+    ["A003", "Monitor", 2, 5],
+    ["A004", "Cable HDMI", 20, 20],
+    ["A005", "Memoria USB", 0, 8],
+    ["A006", "Impresora", 3, 3],
+]
+
+
+def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+    return cantidad
+
+
+print("INFORME DE REABASTECIMIENTO DE INVENTARIO")
+print("-" * 45)
+
+articulos_a_pedir = 0
+
+for fila in inventario:
+    nombre = fila[1]
+    stock_actual = fila[2]
+    stock_minimo = fila[3]
+
+    cantidad = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+    print(f"{nombre}: pedir {cantidad}")
+
+    if cantidad > 0:
+        articulos_a_pedir += 1
+
+print("-" * 45)
+print(f"Artículos que necesitan reabastecimiento: {articulos_a_pedir}")
