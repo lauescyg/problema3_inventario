@@ -1,1 +1,1 @@
-# problema3_inventario
+# problema3_inventario.py
